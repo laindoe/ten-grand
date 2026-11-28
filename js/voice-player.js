@@ -460,6 +460,8 @@
     document.documentElement.classList.add("vp-black-chrome");
     // Let the page draw edge to edge so the black reaches the real top and bottom of the screen.
     if (window.tenGrandViewportCover) window.tenGrandViewportCover(true);
+    // Make Safari look at the page again once the player is up (see resampleBars in amass-modal.js).
+    if (window.tenGrandResampleBars) window.tenGrandResampleBars(root, function () { return root.classList.contains("is-open"); });
     document.body.classList.add("modal-open");
     panel.focus({ preventScroll: true });
     if (rows) { showView("playlists"); return; }

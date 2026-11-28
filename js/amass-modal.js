@@ -270,6 +270,48 @@
   // that touch the screen edges, and only looks again when one of them changes.
   // Right after the black overlay appears, make a few tiny, invisible size changes
   // to its full-screen backdrop so Safari re-reads black instead of the gray page.
+  // Safari takes the color of its status-bar strip from the page, but only looks again when
+  // something inside the page changes. That is why the strip stayed gray on an overlay's first
+  // screen and turned black as soon as you moved to the next one. A moment after an overlay opens
+  // we make a few small, invisible changes of the kinds a screen change makes (the overlay's
+  // edge, an element appearing and disappearing, focus moving and coming back, a scroll of 1px
+  // and back), so Safari looks again once the overlay is up. Nothing visible moves.
+  const resampleTimers = new WeakMap();
+  function resampleBars(container, isOpen) {
+    (resampleTimers.get(container) || []).forEach(clearTimeout);
+    const timers = [100, 350, 800].map((delay) => setTimeout(() => {
+      if (!isOpen()) return;
+      // 1. an element appears and disappears inside the overlay
+      const probe = document.createElement('span');
+      probe.setAttribute('aria-hidden', 'true');
+      probe.style.cssText = 'position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none';
+      container.appendChild(probe);
+      requestAnimationFrame(() => probe.remove());
+      // 2. the overlay's bottom edge moves 1px for a frame (its top stays put)
+      container.style.setProperty('bottom', '-1px', 'important');
+      requestAnimationFrame(() => requestAnimationFrame(() => container.style.removeProperty('bottom')));
+      // 3. focus moves to a hidden element and straight back
+      const previous = document.activeElement;
+      const anchor = document.createElement('span');
+      anchor.tabIndex = -1;
+      anchor.setAttribute('aria-hidden', 'true');
+      anchor.style.cssText = 'position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;outline:none';
+      container.appendChild(anchor);
+      anchor.focus({ preventScroll: true });
+      anchor.remove();
+      if (previous && previous !== document.body && previous.focus) previous.focus({ preventScroll: true });
+      // 4. a 1px scroll and back, where the overlay has something to scroll
+      container.querySelectorAll('.vp__scroll, .amass-flow__content').forEach((el) => {
+        if (el.scrollHeight > el.clientHeight + 2 && el.scrollTop === 0) {
+          el.scrollTop = 1;
+          requestAnimationFrame(() => { if (el.scrollTop === 1) el.scrollTop = 0; });
+        }
+      });
+    }, delay));
+    resampleTimers.set(container, timers);
+  }
+  window.tenGrandResampleBars = resampleBars;
+
   let edgeNudgeTimers = [];
   function nudgeEdgeSampling(on) {
     edgeNudgeTimers.forEach(clearTimeout);
@@ -284,6 +326,8 @@
         requestAnimationFrame(() => requestAnimationFrame(() => modal.style.removeProperty('--amass-edge-nudge')));
       }, delay));
     });
+    resampleBars(modal, () => modal.classList.contains('is-open') &&
+      document.documentElement.classList.contains('amass-black-chrome'));
   }
 
   // By default iPhone Safari keeps the page between its status bar and toolbar, and paints
