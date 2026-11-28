@@ -1363,7 +1363,18 @@
       showStep(directCampaignEntry ? 9 : 1);
     });
 
-    // With the keyboard covering BACK / NEXT, Return on a one-line field moves on.
+    // True when the current step has everything NEXT needs (the same rules the NEXT button checks).
+    function currentStepIsComplete() {
+      if (currentStep === 2) return Boolean(nameInput.value.trim());
+      if (currentStep === 3) return Boolean(selectedRole());
+      if (currentStep === 5) return hasResponse() && Boolean(responseTitleInput.value.trim());
+      if (currentStep === 6) return websiteIsValid() && socialIsValid();
+      return true;
+    }
+
+    // With the keyboard covering BACK / NEXT, Return on a one-line field moves on, but only when
+    // the step is complete. On an incomplete step Return stays quiet (no warning); only tapping
+    // NEXT explains what is missing.
     form.addEventListener('keydown', (event) => {
       if (event.key !== 'Enter' || event.isComposing) return;
       const field = event.target;
@@ -1371,7 +1382,7 @@
       const next = field.closest('.amass-flow__step')?.querySelector('[data-amass-next]');
       if (!next) return;
       event.preventDefault();
-      if (!next.disabled) next.click();
+      if (currentStepIsComplete()) next.click();
     });
 
     form.addEventListener('submit', async (event) => {
