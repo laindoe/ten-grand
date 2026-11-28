@@ -5794,3 +5794,26 @@ html.amass-black-chrome #amass-modal {
    later, so it has to be black up front. The body keeps its own gray, so the page looks the same. */
 html:has(#amass-modal),
 html:has(#voice-player) { background-color: #000; }
+
+
+/* "Almost there" banner: shown over the logo when NEXT is pressed with something missing. */
+#amass-modal .amass-flow__warning {
+  position: absolute; left: 24px; right: 24px; z-index: 6;
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 14px 16px; background: #1b0b0a; border: 1px solid #ff3220; color: #fff;
+  font-size: .95rem; line-height: 1.4;
+  box-shadow: 0 0 0 1px rgba(255, 50, 32, .25), 0 8px 28px rgba(0, 0, 0, .7);
+  animation: amass-warning-in .22s ease-out;
+}
+#amass-modal .amass-flow__warning[hidden] { display: none; }
+#amass-modal .amass-flow__warning-icon {
+  flex: none; width: 22px; height: 22px; border-radius: 50%; background: #ff3220; color: #fff;
+  display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: .85rem; line-height: 1;
+}
+#amass-modal .amass-flow__warning-body strong { display: block; margin-bottom: 4px; }
+#amass-modal .amass-flow__warning-body ul { margin: 0; padding-left: 18px; list-style: disc; }
+#amass-modal .amass-flow__warning-body li { display: list-item; }
+/* Drawn inside the box: the scrolling form area would clip an outline drawn outside it. */
+#amass-modal .is-attention { outline: 2px solid #ff7066; outline-offset: -2px; }
+@keyframes amass-warning-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { #amass-modal .amass-flow__warning { animation: none; } }

@@ -759,14 +759,80 @@
       return !recording && (Boolean(audioBlob && audioBlob.size > 0 && recordedSeconds >= 1) || Boolean(whyInput.value.trim()));
     }
 
+    // NEXT is always available. If something is missing, pressing it explains what
+    // (see warnIncomplete) instead of sitting greyed out.
     function setNextState() {
       const next = modal.querySelector(`[data-amass-step="${currentStep}"] [data-amass-next]`);
-      if (!next) return;
-      if (currentStep === 2) next.disabled = !nameInput.value.trim();
-      if (currentStep === 3) next.disabled = !selectedRole();
-      if (currentStep === 5) next.disabled = !hasResponse() || !responseTitleInput.value.trim();
-      if (currentStep === 6) next.disabled = !socialIsValid() || !websiteIsValid();
+      if (next) next.disabled = false;
     }
+
+    // ---- "Almost there" warning: a banner over the logo that lists what is missing ----
+    const warning = document.createElement('div');
+    warning.className = 'amass-flow__warning';
+    warning.setAttribute('role', 'alert');
+    warning.hidden = true;
+    modal.querySelector('.amass-flow__panel').appendChild(warning);
+    let warningTimer = 0;
+    let attentionTargets = [];
+
+    function clearAttention() {
+      attentionTargets.forEach((el) => {
+        el.removeAttribute('aria-invalid');
+        el.classList.remove('is-attention');
+      });
+      attentionTargets = [];
+    }
+
+    function hideWarning() {
+      clearTimeout(warningTimer);
+      warning.hidden = true;
+      clearAttention();
+    }
+
+    // messages: what is missing; targets: fields/areas to outline; focusEl: field to focus, if any.
+    function warnIncomplete(messages, targets = [], focusEl = null) {
+      clearAttention();
+      warning.replaceChildren();
+      const icon = document.createElement('span');
+      icon.className = 'amass-flow__warning-icon';
+      icon.setAttribute('aria-hidden', 'true');
+      icon.textContent = '!';
+      const body = document.createElement('div');
+      body.className = 'amass-flow__warning-body';
+      if (messages.length === 1) {
+        body.textContent = messages[0];
+      } else {
+        const head = document.createElement('strong');
+        head.textContent = 'To continue:';
+        const list = document.createElement('ul');
+        messages.forEach((message) => {
+          const item = document.createElement('li');
+          item.textContent = message;
+          list.appendChild(item);
+        });
+        body.append(head, list);
+      }
+      warning.append(icon, body);
+      // Sit over the logo at the top of the screen, so it never covers the fields.
+      const panel = modal.querySelector('.amass-flow__panel');
+      const logo = modal.querySelector('.amass-flow__campaign-logo:not(.amass-flow__campaign-logo--intro)');
+      const panelBox = panel.getBoundingClientRect();
+      const top = logo && logo.getClientRects().length ? logo.getBoundingClientRect().top - panelBox.top : 72;
+      warning.style.top = `${Math.max(8, Math.round(top))}px`;
+      warning.hidden = false;
+      targets.forEach((el) => {
+        if (el.matches('input, textarea, select')) el.setAttribute('aria-invalid', 'true');
+        el.classList.add('is-attention');
+      });
+      attentionTargets = targets;
+      if (focusEl) focusEl.focus({ preventScroll: false });
+      clearTimeout(warningTimer);
+      warningTimer = setTimeout(hideWarning, 6000);
+    }
+    warning.addEventListener('click', hideWarning);
+    // Fixing anything, or moving on, dismisses it.
+    form.addEventListener('input', hideWarning);
+    form.addEventListener('change', hideWarning);
 
     function updateWhyPlaceholder() {
       const config = roleConfig[selectedRole()];
@@ -1092,6 +1158,7 @@
       errorEl.hidden = true;
       socialError.hidden = true;
       websiteError.hidden = true;
+      hideWarning();
       if (step !== 5) {
         recordAudio.pause();
         setPlayIcon(false);
@@ -1150,15 +1217,31 @@
 
     modal.querySelectorAll('[data-amass-next]').forEach((button) => {
       button.addEventListener('click', () => {
-        if (currentStep === 2 && !nameInput.value.trim()) return;
-        if (currentStep === 3 && !selectedRole()) return;
-        if (currentStep === 5 && (!hasResponse() || !responseTitleInput.value.trim())) return;
+        if (currentStep === 2 && !nameInput.value.trim()) {
+          warnIncomplete(['Add your name or alias to continue.'], [nameInput], nameInput);
+          return;
+        }
+        if (currentStep === 3 && !selectedRole()) {
+          warnIncomplete(['Choose how you show up to continue.'], [modal.querySelector('.amass-role-grid')]);
+          return;
+        }
+        if (currentStep === 5) {
+          const missing = [];
+          const targets = [];
+          if (!hasResponse()) { missing.push('Record your voice or write a response.'); targets.push(recordWrap); }
+          if (!responseTitleInput.value.trim()) { missing.push('Give your response a title.'); targets.push(responseTitleInput); }
+          if (missing.length) {
+            // Only jump into the title box when it is the one thing left to do.
+            warnIncomplete(missing, targets, hasResponse() ? responseTitleInput : null);
+            return;
+          }
+        }
         if (currentStep === 6 && !websiteIsValid()) {
-          websiteError.hidden = false;
+          warnIncomplete(['Enter a valid website, such as yourwebsite.com, or leave it blank.'], [websiteInput], websiteInput);
           return;
         }
         if (currentStep === 6 && !socialIsValid()) {
-          socialError.hidden = false;
+          warnIncomplete(['Choose a platform and enter a handle, or leave both blank.'], [platformInput, handleInput].filter((el) => !el.value.trim() || el === platformInput));
           return;
         }
         if (currentStep === 6 && websiteInput.value.trim()) websiteInput.value = normalizedWebsite();
