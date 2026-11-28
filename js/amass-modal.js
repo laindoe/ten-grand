@@ -354,10 +354,9 @@
   // Shared with the LISTEN player (js/voice-player.js) so both overlays use one saved copy of the tag.
   window.tenGrandViewportCover = setViewportCover;
 
-  function setBlackChrome(on) {
-    document.documentElement.classList.toggle('amass-black-chrome', on);
-    setViewportCover(on);
-    nudgeEdgeSampling(on);
+  // The browser's own tint hint (theme-color): black while a black overlay is open, then restored.
+  // Shared with the LISTEN player, like the viewport tag above.
+  function setThemeColor(on) {
     let meta = document.querySelector('meta[name="theme-color"]');
     if (on) {
       if (savedThemeColor === undefined) savedThemeColor = meta ? meta.getAttribute('content') : null;
@@ -374,6 +373,14 @@
       }
       savedThemeColor = undefined;
     }
+  }
+  window.tenGrandThemeColor = setThemeColor;
+
+  function setBlackChrome(on) {
+    document.documentElement.classList.toggle('amass-black-chrome', on);
+    setViewportCover(on);
+    nudgeEdgeSampling(on);
+    setThemeColor(on);
   }
 
   // Matches the bar count js/community-wall.js draws a stored
