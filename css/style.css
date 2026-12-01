@@ -276,6 +276,7 @@ a {
 /* Current page: thermal red text with a soft glow. */
 .nav__item[aria-current="page"] {
   color: var(--thermal-red);
+  font-weight: 600; /* same weight as the other red labels (e.g. .dilemma__cue) */
   text-shadow:
     0 0 6px rgba(255, 50, 32, 0.8),
     0 0 14px rgba(255, 50, 32, 0.5);
