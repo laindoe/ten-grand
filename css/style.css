@@ -565,7 +565,7 @@ a {
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.05em;
-  color: var(--color-vandalism);
+  color: var(--thermal-red);
   margin-bottom: 20px;
 }
 
@@ -1750,7 +1750,7 @@ a {
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.05em;
-  color: var(--color-vandalism);
+  color: var(--thermal-red);
   white-space: nowrap;
   pointer-events: none;
 }
@@ -2606,7 +2606,7 @@ a {
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.05em;
-  color: var(--color-vandalism);
+  color: var(--thermal-red);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -3127,7 +3127,7 @@ a {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-vandalism);
+  color: var(--thermal-red);
   margin-bottom: 16px;
 }
 
@@ -3725,7 +3725,7 @@ a {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--color-vandalism);
+  color: var(--thermal-red);
 }
 
 @media (prefers-reduced-motion: no-preference) {
