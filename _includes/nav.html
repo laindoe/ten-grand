@@ -18,7 +18,7 @@
         </div>
       </div>
       <span class="nav__divider" aria-hidden="true"></span>
-      <a class="nav__item" href="{{ '/transmissions/' | relative_url }}">TRANSMISSIONS</a>
+      <a class="nav__item" href="{{ '/transmissions/' | relative_url }}"{% if page.url contains '/transmissions/' %} aria-current="page"{% endif %}>TRANSMISSIONS</a>
       <span class="nav__divider" aria-hidden="true"></span>
       <a class="nav__item" href="{{ '/' | relative_url }}#director">DIRECTOR</a>
       <span class="nav__divider" aria-hidden="true"></span>

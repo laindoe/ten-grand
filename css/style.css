@@ -273,6 +273,14 @@ a {
   }
 }
 
+/* Current page: thermal red text with a soft glow. */
+.nav__item[aria-current="page"] {
+  color: var(--thermal-red);
+  text-shadow:
+    0 0 6px rgba(255, 50, 32, 0.8),
+    0 0 14px rgba(255, 50, 32, 0.5);
+}
+
 .nav__dropdown {
   position: relative;
   flex: 1;
