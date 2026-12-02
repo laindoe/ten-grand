@@ -281,10 +281,17 @@ html, body { overflow-x: clip; }
   }
 }
 
-/* Current page: lighter gray text. */
-.nav__item[aria-current="page"] {
+/* Inactive links are gray; the current page is white and underlined. */
+.nav__item:not(.nav__item--inverse) {
   color: var(--color-text-muted);
+}
+
+.nav__item[aria-current="page"] {
+  color: var(--color-text);
   font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
 }
 
 .nav__dropdown {
