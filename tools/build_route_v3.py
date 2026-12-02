@@ -180,17 +180,6 @@ active_caps = caps.replace('class="', 'class="rt3-centre-cap-active ')
 
 globe = normalize(globe).replace('id="outer_globe"', 'id="rt3-impact"')
 globe = globe.replace('class="rt3-15"', 'class="rt3-15 rt3-impact-core"', 1)
-# Mirrored vertical gradient: red at both poles, cyan through the middle.
-defs += (
-    '<linearGradient id="rt3-impact-gradient" x1="0" y1="1631.11" x2="0" y2="1854.37" '
-    'gradientUnits="userSpaceOnUse">'
-    '<stop offset="0" stop-color="#EB1528"/><stop offset="0.18" stop-color="#FF3220"/>'
-    '<stop offset="0.3" stop-color="#FFDC00"/><stop offset="0.4" stop-color="#B8EF00"/>'
-    '<stop offset="0.5" stop-color="#45CDF6"/>'
-    '<stop offset="0.6" stop-color="#B8EF00"/><stop offset="0.7" stop-color="#FFDC00"/>'
-    '<stop offset="0.82" stop-color="#FF3220"/><stop offset="1" stop-color="#EB1528"/>'
-    '</linearGradient>'
-)
 impact_glow = '<circle class="rt3-impact-glow" cx="478.86" cy="1742.74" r="111.63"/>'
 
 signs_raw = SIGNS_SOURCE.read_text()
