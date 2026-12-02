@@ -2012,9 +2012,9 @@ a {
 .route__art .rt3-15 { fill: url(#rt3-radial-gradient); }
 .route__art .rt3-14 { fill: #EB1528; stroke:#EB1528; stroke-width:3px; }
 .route__art .rt3-3 { fill:none;stroke:url(#rt3-globe-lines);stroke-width:6px; }
-.route__art .rt3-4 { fill:none;stroke:url(#rt3-globe-lines);stroke-width:6px; }
+.route__art .rt3-4 { fill:none;stroke:url(#rt3-globe-green);stroke-width:6px; }
 .route__art .rt3-5 { fill:none;stroke:url(#rt3-globe-lines);stroke-width:6px; }
-.route__art .rt3-6 { fill:none;stroke:url(#rt3-globe-lines);stroke-width:6px; }
+.route__art .rt3-6 { fill:none;stroke:url(#rt3-globe-green);stroke-width:6px; }
 .route__art .rt3-7 { fill:none;stroke:url(#rt3-globe-lines);stroke-width:6px; }
 .route__art .rt3-9 { fill:none;stroke:url(#rt3-globe-lines);stroke-width:6px; }
 .route__art .rt3-8 { fill:#141414;stroke:#f3f3f4;stroke-width:4px; }
