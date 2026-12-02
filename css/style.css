@@ -281,10 +281,57 @@ html, body { overflow-x: clip; }
   }
 }
 
-/* Current page: thermal red text. */
+/* Inactive links are gray; the current page is white with a glowing green
+   "live" dot beside it. */
+.nav__item:not(.nav__item--inverse) {
+  color: var(--color-text-muted);
+}
+
 .nav__item[aria-current="page"] {
-  color: var(--thermal-red);
-  font-weight: 600; /* same weight as the other red labels (e.g. .dilemma__cue) */
+  color: var(--color-text);
+  font-weight: 600;
+  gap: 0.55em;
+}
+
+.nav__item[aria-current="page"]::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  color: var(--thermal-green);
+  background: currentColor;
+  box-shadow: 0 0 4px 1px currentColor, 0 0 10px 3px color-mix(in srgb, currentColor 45%, transparent);
+  animation: nav-live-pulse 2.4s ease-in-out infinite, nav-live-colors 9s linear infinite;
+}
+
+/* On phones the dot sits underneath the label instead of beside it. */
+@media (max-width: 899px) {
+  .nav__item[aria-current="page"] { position: relative; gap: 0; }
+  .nav__item[aria-current="page"]::before {
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    margin-left: -3px;
+  }
+}
+
+@keyframes nav-live-colors {
+  0%, 100% { color: var(--thermal-red); }
+  17% { color: var(--thermal-yellow); }
+  34% { color: var(--thermal-lime); }
+  51% { color: var(--thermal-cyan); }
+  68% { color: var(--thermal-blue); }
+  84% { color: var(--thermal-cherry); }
+}
+
+@keyframes nav-live-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav__item[aria-current="page"]::before { animation: none; }
 }
 
 .nav__dropdown {
