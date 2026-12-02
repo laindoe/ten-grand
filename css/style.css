@@ -4381,7 +4381,8 @@ select.amass-flow__field {
 .amass-disclosure__toggle {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  position: relative;
   width: 100%;
   border: none;
   background: transparent;
@@ -4390,7 +4391,15 @@ select.amass-flow__field {
   font: inherit;
   font-size: 0.74rem;
   cursor: pointer;
-  text-align: left;
+  text-align: center;
+}
+
+/* Label is centered; the chevron stays pinned to the right edge. */
+.amass-disclosure__toggle .amass-disclosure__chevron {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  margin-top: -6px;
 }
 
 .amass-disclosure__chevron {

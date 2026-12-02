@@ -170,10 +170,6 @@
                   <span>OR WRITE IT INSTEAD</span>
                   <svg class="amass-disclosure__chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6 L8 10 L12 6" /></svg>
                 </button>
-                <p class="amass-record__disclaimer" id="amass-record-disclaimer">
-                  <svg class="amass-record__info-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><line x1="8" y1="7.25" x2="8" y2="11.5" stroke-width="1.4" stroke-linecap="round"/><circle class="amass-record__info-dot" cx="8" cy="4.75" r="0.9"/></svg>
-                  You cannot record audio and write in the same entry.
-                </p>
                 <div class="amass-disclosure__panel" id="amass-write-panel" hidden>
                   <textarea class="amass-flow__field amass-flow__textarea" id="amass-why-detail" name="why_detail" maxlength="400"></textarea>
                   <p class="amass-flow__counter"><span data-counter-for="amass-why-detail">0</span>/400</p>
@@ -183,6 +179,10 @@
               <label class="amass-flow__label amass-flow__label--title" for="amass-response-title">Title</label>
               <input class="amass-flow__field" id="amass-response-title" name="response_title" type="text" required data-title-case autocapitalize="words" placeholder="Give your response a title" aria-describedby="amass-response-title-limit" maxlength="30" autocomplete="off">
               <p class="amass-flow__counter" id="amass-response-title-limit"><span id="amass-response-title-count" data-counter-for="amass-response-title">0</span>/30</p>
+              <p class="amass-record__disclaimer" id="amass-record-disclaimer">
+                <svg class="amass-record__info-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><line x1="8" y1="7.25" x2="8" y2="11.5" stroke-width="1.4" stroke-linecap="round"/><circle class="amass-record__info-dot" cx="8" cy="4.75" r="0.9"/></svg>
+                You cannot record audio and write in the same entry.
+              </p>
             </div>
             <div class="amass-flow__actions">
               <button type="button" class="amass-flow__back" data-amass-back>Back</button>
