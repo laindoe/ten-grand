@@ -2210,11 +2210,11 @@ html, body { overflow-x: clip; }
 }
 @keyframes rt3ImpactCore {
   0% { transform:scale(.75); }
-  100% { transform:scale(1); }
+  100% { transform:translate(-.68px,-3.8px) scale(1.7177); }
 }
 @keyframes rt3ImpactGlow {
   0% { opacity:0;transform:scale(.75); }
-  100% { opacity:.58;transform:scale(1); }
+  100% { opacity:.58;transform:translate(-.68px,-3.8px) scale(1.7177); }
 }
 
 /* Measured directly from the 1064.05 x 1954.31 export. */
@@ -2256,8 +2256,8 @@ html, body { overflow-x: clip; }
   .route__art .rt3-reveal-mask{stroke-dashoffset:2000;}
   .route__art .rt3-marker-glow{opacity:.9;transform:scale(1);}
   .route__art #rt3-impact{opacity:1;transform:scale(1);}
-  .route__art .rt3-impact-core{transform:scale(1);}
-  .route__art .rt3-impact-glow{opacity:.58;transform:scale(1);}
+  .route__art .rt3-impact-core{transform:translate(-.68px,-3.8px) scale(1.7177);}
+  .route__art .rt3-impact-glow{opacity:.58;transform:translate(-.68px,-3.8px) scale(1.7177);}
 }
 
 @media (prefers-reduced-motion:no-preference) {
