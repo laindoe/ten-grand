@@ -2178,3 +2178,21 @@ main {
   }
 }
 
+
+/* ---------- Hero: globe graphic is its own full-bleed banner ---------- */
+.cw-hero { padding: 0; background: #000; }
+.cw-hero::before,
+.cw-hero > .cw-campaign__heat { display: none; }
+.cw-hero__inner { gap: 0; padding-inline: 0; max-width: none; }
+.cw-hero__heading,
+.cw-hero .cw-hero__heading { width: 100%; max-width: 1100px; }
+.cw-hero__subtitle { padding: 18px 20px 20px; max-width: 40rem; background: #000; }
+@media (min-width: 760px) {
+  .cw-hero { padding: 0; }
+  .cw-hero__heading { width: min(100%, calc(clamp(260px, 58svh, 560px) * 1.5)); }
+  .cw-hero__inner { background: #000; }
+}
+@media (max-width: 759px) {
+  .cw-hero__inner { padding-inline: 0; }
+  .cw-hero__subtitle { max-width: none; width: 100%; box-sizing: border-box; }
+}
