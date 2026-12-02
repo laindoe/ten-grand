@@ -3883,6 +3883,25 @@ select.amass-flow__field {
   text-align: right;
 }
 
+/* Written-response footer: disclaimer left, character counter right, one line. */
+.amass-write-meta {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.amass-write-meta .amass-record__disclaimer,
+.amass-write-meta .amass-flow__counter {
+  margin-top: 8px;
+}
+
+.amass-write-meta .amass-flow__counter {
+  flex: none;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
 /* ---------- Voice recording (step 5) ---------- */
 
 .amass-record {
