@@ -123,8 +123,16 @@ a {
   border: 1px solid var(--color-card-border);
 }
 
-/* The navigation supplies the frame's top edge; avoid stacked 1px lines. */
-.site-frame:has(> .nav) { border-top: 0; }
+/* The navigation supplies the frame's top edge; avoid stacked 1px lines.
+   It also sits flush with the top of the screen: the sticky nav sticks at
+   top:0, so a top margin here made the whole header jump up by that margin
+   the moment scrolling began. */
+.site-frame:has(> .nav) { border-top: 0; margin-top: 0; }
+
+/* Never let the page pan sideways: a horizontal pan of one frame margin was
+   shifting the whole site left when a scroll started. clip (unlike hidden)
+   doesn't create a scroll container, so sticky positioning keeps working. */
+html, body { overflow-x: clip; }
 
 /* ---------- Site footer ---------- */
 
