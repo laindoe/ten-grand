@@ -2072,6 +2072,7 @@ a {
   transform-origin:478.18px 1738.94px;
 }
 .route__art .rt3-impact-core {
+  fill:url(#rt3-impact-gradient);
   transform:scale(.75);
   transform-origin:478.86px 1742.74px;
 }
