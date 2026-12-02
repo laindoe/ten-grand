@@ -75,5 +75,45 @@
     });
   }
 
-  document.addEventListener('DOMContentLoaded', initNavDropdown);
+  // Homepage only: once the Director section reaches the upper part of the
+  // screen (by scrolling or by tapping the DIRECTOR link) the nav's current-page
+  // marker moves from PHILOSOPHY to DIRECTOR; above that it stays on PHILOSOPHY.
+  function initDirectorMarker() {
+    const philosophy = document.getElementById('nav-philosophy-trigger');
+    const director = document.getElementById('director');
+    const link = document.querySelector('.nav__inner a.nav__item[href$="#director"]');
+    if (!philosophy || !director || !link) return;
+    if (philosophy.getAttribute('aria-current') !== 'page') return;
+
+    let ticking = false;
+    function update() {
+      ticking = false;
+      const nav = document.querySelector('.nav');
+      const navBottom = nav ? nav.getBoundingClientRect().bottom : 0;
+      const trigger = navBottom + window.innerHeight * 0.3;
+      const onDirector = director.getBoundingClientRect().top <= trigger;
+      if (onDirector) {
+        philosophy.removeAttribute('aria-current');
+        link.setAttribute('aria-current', 'page');
+      } else {
+        link.removeAttribute('aria-current');
+        philosophy.setAttribute('aria-current', 'page');
+      }
+    }
+    function schedule() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    window.addEventListener('load', schedule);
+    update();
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initNavDropdown();
+    initDirectorMarker();
+  });
 })();
