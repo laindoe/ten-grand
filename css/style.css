@@ -281,10 +281,10 @@ html, body { overflow-x: clip; }
   }
 }
 
-/* Current page: thermal red text. */
+/* Current page: lighter gray text. */
 .nav__item[aria-current="page"] {
-  color: var(--thermal-red);
-  font-weight: 600; /* same weight as the other red labels (e.g. .dilemma__cue) */
+  color: var(--color-text-muted);
+  font-weight: 600;
 }
 
 .nav__dropdown {
