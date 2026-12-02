@@ -418,7 +418,7 @@ main {
 .transmission-card__series {
   font-size: 0.75rem;
   letter-spacing: 0.03em;
-  color: var(--color-accent);
+  color: var(--thermal-red);
   margin-top: 4px;
 }
 
@@ -478,7 +478,7 @@ main {
 .transmission-post__series {
   font-size: 0.85rem;
   letter-spacing: 0.03em;
-  color: var(--color-accent);
+  color: var(--thermal-red);
   margin-bottom: 8px;
 }
 

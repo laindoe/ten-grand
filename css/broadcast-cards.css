@@ -45,7 +45,7 @@
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.05em;
-  color: var(--color-vandalism);
+  color: var(--thermal-red);
 }
 .cw-broadcast-card__time {
   font-size: 0.68rem;
@@ -209,7 +209,7 @@
   cursor: pointer;
 }
 .broadcast-modal__back span { font-size: 1.1rem; line-height: 1; }
-.broadcast-modal__back:hover { color: var(--color-vandalism); }
+.broadcast-modal__back:hover { color: var(--thermal-red); }
 .broadcast-modal__body,
 .broadcast-modal__attachments {
   /* Lines up with the card text above: strip + 19px on the left, 19px on the right. */
