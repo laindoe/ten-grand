@@ -255,8 +255,8 @@ html, body { overflow-x: clip; }
 }
 
 .nav__item--inverse {
-  background: transparent;
-  color: var(--color-text);
+  background: var(--color-text);
+  color: var(--color-bg);
 }
 
 .nav__item:not(.nav__item--inverse):focus-visible {
@@ -265,8 +265,8 @@ html, body { overflow-x: clip; }
 }
 
 .nav__item--inverse:focus-visible {
-  background: var(--color-text);
-  color: var(--color-bg);
+  background: var(--color-bg);
+  color: var(--color-text);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -276,8 +276,8 @@ html, body { overflow-x: clip; }
   }
 
   .nav__item--inverse:hover {
-    background: var(--color-text);
-    color: var(--color-bg);
+    background: var(--color-bg);
+    color: var(--color-text);
   }
 }
 
