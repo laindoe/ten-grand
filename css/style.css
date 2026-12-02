@@ -310,7 +310,7 @@ html, body { overflow-x: clip; }
   .nav__item[aria-current="page"]::before {
     position: absolute;
     left: 50%;
-    bottom: 11px;
+    bottom: 17px;
     margin-left: -3px;
   }
 }
