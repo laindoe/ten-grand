@@ -302,7 +302,7 @@ html, body { overflow-x: clip; }
   color: var(--thermal-green);
   background: currentColor;
   box-shadow: 0 0 4px 1px currentColor, 0 0 10px 3px color-mix(in srgb, currentColor 45%, transparent);
-  animation: nav-live-pulse 2.4s ease-in-out infinite, nav-live-colors 9s linear infinite;
+  animation: nav-live-pulse 4.5s ease-in-out infinite, nav-live-colors 9s linear infinite;
 }
 
 /* On phones the dot sits underneath the label instead of beside it. */
