@@ -1,0 +1,289 @@
+---
+permalink: /brand-library/
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#141414" />
+  <title>Brand Library | Ten Grand</title>
+  <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml" />
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="any" />
+  <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+  <style>
+/* Layout: a dark reference sheet. Each colour is one row: swatch, name and use, then its code with a HEX/RGB switch and a copy button. */
+:root {
+  --bg: #141414;
+  --panel: #1b1b1c;
+  --fg: #f3f3f4;
+  --muted: rgba(243, 243, 244, 0.65);
+  --line: rgba(243, 243, 244, 0.22);
+  --line-strong: #f3f3f4;
+  --red: #ff3220;
+  --cyan: #00cde8;
+  --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 15px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 880px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { margin: 0 0 6px; font-size: clamp(2rem, 8vw, 3rem); line-height: 1.05; font-weight: 700; }
+.lede { margin: 0 0 20px; max-width: 52ch; color: var(--muted); }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 14px 0; margin-bottom: 8px; border-block: 1px solid var(--line); }
+.top p { margin: 0; font-size: 0.85rem; color: var(--muted); }
+h2 { margin: 40px 0 4px; font-size: 1.25rem; font-weight: 700; letter-spacing: 0.01em; }
+.note { margin: 0 0 14px; font-size: 0.85rem; color: var(--muted); }
+.list { display: grid; gap: 10px; }
+.row { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 8px 14px; align-items: center; padding: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.sw { width: 56px; height: 56px; border-radius: 8px; border: 1px solid var(--line); background-image: linear-gradient(45deg, #2a2a2a 25%, transparent 25%, transparent 75%, #2a2a2a 75%), linear-gradient(45deg, #2a2a2a 25%, #1b1b1c 25%, #1b1b1c 75%, #2a2a2a 75%); background-size: 12px 12px; background-position: 0 0, 6px 6px; overflow: hidden; }
+.sw i { display: block; width: 100%; height: 100%; }
+.who { min-width: 0; }
+.name { font-weight: 600; }
+.rm { appearance: none; border: 0; background: none; padding: 0; margin: 0; font: inherit; font-weight: 600; color: var(--fg); text-align: left; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; border-radius: 4px; }
+.rm::after { content: "\00d7"; font-weight: 400; color: var(--muted); opacity: 0; transition: opacity 120ms ease; }
+.rm:hover::after, .rm:focus-visible::after { opacity: 1; }
+.rm:hover { text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+.rm:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+@media (hover: none) { .rm::after { opacity: 0.7; } }
+.restore { margin-left: auto; }
+.files { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.file { display: grid; gap: 8px; padding: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; min-width: 0; }
+.thumb { display: grid; place-items: center; height: 110px; border-radius: 6px; border: 1px solid var(--line); overflow: hidden; }
+.thumb.dark { background: #141414; }
+.thumb.light { background: #f3f3f4; }
+.thumb img { width: auto; height: auto; max-width: 78%; max-height: 90px; object-fit: contain; }
+.file .name { font-size: 0.9rem; }
+.file .use { font-size: 0.78rem; word-break: break-all; }
+.file .btn { width: 100%; text-align: center; text-decoration: none; display: inline-block; }
+.zip { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0 0 14px; }
+.use { color: var(--muted); font-size: 0.85rem; }
+.src { display: inline-block; margin-top: 4px; padding: 1px 7px; font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); }
+.code { display: flex; align-items: center; gap: 10px; }
+.val { font-family: var(--mono); font-size: 0.95rem; min-width: 11ch; text-align: right; user-select: all; white-space: nowrap; cursor: pointer; }
+.btn { appearance: none; font: inherit; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; padding: 8px 12px; border: 1px solid var(--line-strong); border-radius: 6px; background: transparent; color: var(--fg); cursor: pointer; min-height: 36px; white-space: nowrap; }
+.btn:hover { background: var(--fg); color: var(--bg); }
+.btn.done { background: var(--red); border-color: var(--red); color: #fff; }
+.btn:focus-visible, .sw-toggle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.sw-toggle { appearance: none; display: inline-flex; align-items: center; gap: 8px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; padding: 4px 0; white-space: nowrap; }
+.sw-toggle .track { width: 34px; height: 20px; border-radius: 99px; border: 1px solid var(--line-strong); position: relative; transition: background-color 160ms ease; flex: none; }
+.sw-toggle .track::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--fg); transition: transform 160ms ease, background-color 160ms ease; }
+.sw-toggle[aria-checked="true"] .track { background: var(--red); border-color: var(--red); }
+.sw-toggle[aria-checked="true"] .track::after { transform: translateX(14px); background: #fff; }
+.sw-toggle .lab b { color: var(--fg); font-weight: 600; }
+.sw-toggle[aria-checked="true"] .lab b { color: var(--muted); font-weight: 400; }
+.sw-toggle[aria-checked="true"] .lab span { color: var(--fg); font-weight: 600; }
+.grad { grid-template-columns: minmax(0, 1fr); }
+.grad .bar { height: 56px; border-radius: 8px; border: 1px solid var(--line); }
+.grad .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px 14px; }
+.css { margin: 0; padding: 10px 12px; font-family: var(--mono); font-size: 0.78rem; line-height: 1.5; background: #101011; border: 1px solid var(--line); border-radius: 6px; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
+.glow { display: grid; place-items: center; height: 72px; border-radius: 8px; border: 1px solid var(--line); background: #0d0d0e; font-weight: 700; font-size: 1.8rem; letter-spacing: 0.08em; color: #fff; text-shadow: 0 0 4px rgba(255,255,255,.9), 0 0 14px rgba(63,214,255,.75), 0 0 30px rgba(251,47,123,.55); }
+.toast { position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom, 0px)); transform: translateX(-50%) translateY(20px); opacity: 0; pointer-events: none; padding: 10px 16px; border-radius: 99px; background: var(--fg); color: var(--bg); font-weight: 600; font-size: 0.85rem; transition: opacity 160ms ease, transform 160ms ease; max-width: calc(100% - 32px); }
+.toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+@media (max-width: 560px) {
+  .row { grid-template-columns: 48px minmax(0, 1fr); }
+  .sw { width: 48px; height: 48px; }
+  .code { grid-column: 1 / -1; justify-content: space-between; padding-top: 8px; border-top: 1px solid var(--line); }
+  .val { text-align: left; min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body data-base="{{ '/assets/brand/' | relative_url }}" data-ico="{{ '/favicon.ico' | relative_url }}">
+<div class="wrap">
+  <h1>Brand Library</h1>
+  <p class="lede">The Ten Grand colours and gradients. Tap a code to copy it. The switch beside each code flips it between HEX and RGB.</p>
+  <div class="top">
+    <button type="button" class="sw-toggle" id="all" role="switch" aria-checked="false" aria-label="Show every code as RGB"><span class="track"></span><span class="lab"><b>HEX</b> / <span>RGB</span>, all colours</span></button>
+    <p>Click a colour's name to remove it from this page.</p>
+    <button type="button" class="btn restore" id="restore" hidden>Restore removed (<span id="rcount">0</span>)</button>
+  </div>
+
+  <h2>Thermal colours</h2>
+  <p class="note">The heat ramp. Red, green, blue and yellow carry the roles and the accents.</p>
+  <div class="list" id="core"></div>
+
+  <h2>Background, white and grey</h2>
+  <p class="note">The page black is #141414, not pure black. Pure black is used inside form fields.</p>
+  <div class="list" id="neutral"></div>
+
+  <h2>Pink, purple and deeper blues</h2>
+  <p class="note">Used for glows, one accent line and the cooler pools in the heat band.</p>
+  <div class="list" id="extra"></div>
+
+  <h2>Gradients</h2>
+  <p class="note">Copy the whole CSS value.</p>
+  <div class="list" id="grads"></div>
+
+  <h2>Logos and icons</h2>
+  <p class="note">White versions are for dark backgrounds, black for light ones. Each file downloads on its own, or take everything as one zip.</p>
+  <div class="zip"><a class="btn" id="zip" href="{{ '/assets/brand/ten-grand-brand-assets.zip' | relative_url }}" download>Download all (zip)</a><span class="use">All the files below, plus favicon.ico, in one zip.</span></div>
+  <div class="files" id="logos"></div>
+  <h2>Favicons</h2>
+  <p class="note">The N on the dark square, as SVG, as the .ico file and in the sizes sites and phones ask for.</p>
+  <div class="files" id="favs"></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+{% raw %}
+<script>
+const C = {
+  core: [
+    ["Red", [255,50,32,1], "Red cues, red buttons, selected states, the builder role"],
+    ["Cherry", [235,21,40,1], "The end of the red gradient and the HQ app accent"],
+    ["Yellow", [255,220,0,1], "The create role and the middle of the heat ramp"],
+    ["Lime", [184,239,0,1], "Gradient middle and the Merchandise card"],
+    ["Green", [168,224,0,1], "The fund role"],
+    ["Cyan", [0,205,232,1], "The support role and focus rings"],
+    ["Light blue", [69,205,246,1], "The end of the heat ramp"]
+  ],
+  neutral: [
+    ["Background", [20,20,20,1], "The page, the nav and the modals"],
+    ["Black", [0,0,0,1], "Form fields and option rows"],
+    ["White", [243,243,244,1], "Text, every border line and the white Move In cell"],
+    ["Pure white", [255,255,255,1], "Hover states and glow highlights"],
+    ["Grey text", [243,243,244,0.65], "Muted text, such as inactive nav items"],
+    ["Input border", [243,243,244,0.55], "Outlines on fields"],
+    ["Meter track", [42,42,42,1], "The empty stripes in the capacity bar (with #161616)"],
+    ["Deep teal", [6,45,48,1], "The base under the heat band"]
+  ],
+  extra: [
+    ["Pink", [251,47,123,1], "Community Wall accent and the pink in the number glow", "From the main site"],
+    ["Violet", [162,60,255,1], "The short line under The Ten Grand Standard", "From your reference"],
+    ["Purple", [194,27,255,1], "The end of the amenity icon gradient", "Added in this build"],
+    ["Deeper blue", [0,156,250,1], "Cool pools in the heat band", "From the main site"],
+    ["Sky blue", [0,169,250,1], "Cool pools in the heat band", "From the main site"],
+    ["Blue", [0,155,241,1], "Cool pools in the heat band", "From the main site"]
+  ]
+};
+const HEAT = "radial-gradient(ellipse 47% 65% at 49% 66%, #08191beF 25%, #062b2bd9 52%, transparent 100%), radial-gradient(ellipse 34% 55% at 3% -4%, #ff142a 12%, #ff3920 30%, #ffcf00 49%, #c9f000 61%, #16ca7a 77%, transparent 100%), radial-gradient(ellipse 40% 58% at 94% 8%, #ff102f 8%, #ff4420 28%, #ffcd00 48%, #b5ed00 61%, #00ceab 79%, transparent 100%), radial-gradient(ellipse 35% 53% at 0% 104%, #ff1730 14%, #ff4820 33%, #ffda00 53%, #9ddd00 65%, transparent 100%), radial-gradient(ellipse 34% 57% at 103% 107%, #ff252b 12%, #ff6a00 32%, #ebee00 53%, #22df76 70%, transparent 100%), radial-gradient(ellipse 32% 40% at 85% 70%, #009cfa 15%, #00c9d7 47%, transparent 100%), radial-gradient(ellipse 33% 42% at 2% 48%, #00a9fa 17%, #00cdb8 53%, transparent 100%), radial-gradient(ellipse 35% 45% at 39% -5%, #009bf1 15%, #00beaa 50%, transparent 100%)";
+const G = [
+  ["Heat ramp", "Broadcast cards and the capacity meter (reversed there)", "linear-gradient(165deg, #EB1528 0%, #FF3220 18%, #FFDC00 42%, #B8EF00 58%, #A8E000 73%, #00CDE8 88%, #45CDF6 100%)", null],
+  ["Heat ramp, left to right", "As in the capacity meter", "linear-gradient(90deg, #45CDF6 0%, #00CDE8 16%, #A8E000 36%, #B8EF00 50%, #FFDC00 68%, #FF3220 88%, #EB1528 100%)", null],
+  ["Amenity icons", "Icon strokes: red, yellow, lime, cyan, purple", "linear-gradient(135deg, #FF3220 0%, #FFDC00 30%, #B8EF00 55%, #00CDE8 80%, #C21BFF 100%)", null],
+  ["Heat band", "The Community Wall hero stack, over the deep teal base", HEAT, "#062d30"]
+];
+
+const hex2 = n => n.toString(16).padStart(2, "0").toUpperCase();
+function fmt(c, rgb) {
+  const [r, g, b, a] = c;
+  if (rgb) return a < 1 ? "rgba(" + r + ", " + g + ", " + b + ", " + a + ")" : "rgb(" + r + ", " + g + ", " + b + ")";
+  return "#" + hex2(r) + hex2(g) + hex2(b) + (a < 1 ? hex2(Math.round(a * 255)) : "");
+}
+const toast = document.getElementById("toast");
+let tt;
+function say(msg) { toast.textContent = msg; toast.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("on"), 1500); }
+function pick(el) { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+function flash(btn, idle) { btn.classList.add("done"); btn.textContent = "Copied"; setTimeout(() => { btn.classList.remove("done"); btn.textContent = idle; }, 1200); }
+async function copy(text, el, btn, idle) {
+  try { await navigator.clipboard.writeText(text); say("Copied " + (text.length > 30 ? "CSS" : text)); if (btn) flash(btn, idle); }
+  catch (e) { pick(el); say("Selected. Press copy on your keyboard."); }
+}
+const rows = [];
+// Removing: click a name to hide its row. The choice is kept in this browser only.
+let removed = [];
+try { removed = JSON.parse(localStorage.getItem("brand-library-removed") || "[]"); } catch (e) { removed = []; }
+const restoreBtn = document.getElementById("restore");
+function saveRemoved() { try { localStorage.setItem("brand-library-removed", JSON.stringify(removed)); } catch (e) {} restoreBtn.hidden = removed.length === 0; document.getElementById("rcount").textContent = removed.length; }
+function makeName(name, row) {
+  const b = document.createElement("button"); b.type = "button"; b.className = "rm"; b.textContent = name; b.title = "Click to remove " + name; b.setAttribute("aria-label", "Remove " + name + " from this page");
+  row.dataset.name = name;
+  if (removed.includes(name)) row.hidden = true;
+  b.addEventListener("click", () => { row.hidden = true; if (!removed.includes(name)) removed.push(name); saveRemoved(); say("Removed " + name + ". Restore from the top."); });
+  return b;
+}
+restoreBtn.addEventListener("click", () => { document.querySelectorAll(".row[hidden]").forEach(r => r.hidden = false); removed = []; saveRemoved(); say("Everything is back."); });
+function addColour(host, item) {
+  const [name, c, use, src] = item;
+  const row = document.createElement("div"); row.className = "row";
+  const sw = document.createElement("div"); sw.className = "sw";
+  const i = document.createElement("i"); i.style.background = "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + c[3] + ")"; sw.appendChild(i);
+  const who = document.createElement("div"); who.className = "who";
+  const nm = makeName(name, row);
+  const us = document.createElement("div"); us.className = "use"; us.textContent = use;
+  who.append(nm, us);
+  if (src) { const s = document.createElement("span"); s.className = "src"; s.textContent = src; who.appendChild(s); }
+  const code = document.createElement("div"); code.className = "code";
+  const val = document.createElement("code"); val.className = "val";
+  const tog = document.createElement("button"); tog.type = "button"; tog.className = "sw-toggle"; tog.setAttribute("role", "switch"); tog.setAttribute("aria-checked", "false"); tog.setAttribute("aria-label", "Show " + name + " as RGB");
+  tog.innerHTML = '<span class="track"></span><span class="lab"><b>HEX</b> / <span>RGB</span></span>';
+  const btn = document.createElement("button"); btn.type = "button"; btn.className = "btn"; btn.textContent = "Copy"; btn.setAttribute("aria-label", "Copy " + name);
+  const state = { rgb: false };
+  const paint = () => { val.textContent = fmt(c, state.rgb); tog.setAttribute("aria-checked", String(state.rgb)); };
+  tog.addEventListener("click", () => { state.rgb = !state.rgb; paint(); });
+  btn.addEventListener("click", () => copy(val.textContent, val, btn, "Copy"));
+  val.addEventListener("click", () => copy(val.textContent, val, btn, "Copy"));
+  code.append(val, tog, btn);
+  row.append(sw, who, code); host.appendChild(row);
+  rows.push({ state, paint }); paint();
+}
+for (const k of ["core", "neutral", "extra"]) C[k].forEach(it => addColour(document.getElementById(k), it));
+
+const gh = document.getElementById("grads");
+function addGrad(name, use, value, base, sample) {
+  const row = document.createElement("div"); row.className = "row grad";
+  const head = document.createElement("div"); head.className = "head";
+  const who = document.createElement("div");
+  const nm = makeName(name, row);
+  const us = document.createElement("div"); us.className = "use"; us.textContent = use;
+  who.append(nm, us);
+  const btn = document.createElement("button"); btn.type = "button"; btn.className = "btn"; btn.textContent = "Copy CSS"; btn.setAttribute("aria-label", "Copy " + name + " CSS");
+  head.append(who, btn);
+  row.appendChild(head);
+  let text;
+  if (sample) { const g = document.createElement("div"); g.className = "glow"; g.textContent = sample; row.appendChild(g); text = value; }
+  else { const bar = document.createElement("div"); bar.className = "bar"; bar.style.background = base ? value + ", " + base : value; row.appendChild(bar); text = "background: " + value + (base ? ", " + base : "") + ";"; }
+  const pre = document.createElement("pre"); pre.className = "css"; pre.textContent = text; row.appendChild(pre);
+  btn.addEventListener("click", () => copy(text, pre, btn, "Copy CSS"));
+  gh.appendChild(row);
+}
+G.forEach(g => addGrad(g[0], g[1], g[2], g[3], null));
+addGrad("Number glow", "White, then cyan, then pink: the Oxanium readouts", "text-shadow: 0 0 4px rgba(255,255,255,.9), 0 0 14px rgba(63,214,255,.75), 0 0 30px rgba(251,47,123,.55);", null, "10%");
+
+saveRemoved();
+const all = document.getElementById("all");
+all.addEventListener("click", () => { const on = all.getAttribute("aria-checked") !== "true"; all.setAttribute("aria-checked", String(on)); rows.forEach(r => { r.state.rgb = on; r.paint(); }); });
+// ---- Logos and favicons: each file is a plain download link.
+const LOGOS = [
+  ["Ten Grand Spaces, white", "logo-spaces-white.png", "dark"],
+  ["Ten Grand Spaces, black", "logo-spaces-black.png", "light"],
+  ["Ten Grand Company, white", "logo-company-white.png", "dark"],
+  ["Ten Grand Company, black", "logo-company-black.png", "light"],
+  ["N mark, white", "n-mark-white.png", "dark"],
+  ["N mark, black", "n-mark-black.png", "light"],
+  ["Globe, black lines", "globe.svg", "light"]
+];
+const FAVS = [
+  ["Favicon, SVG", "favicon.svg", "dark"],
+  ["Favicon, ICO", "favicon.ico", "dark", true],
+  ["Favicon 16 px", "favicon-16.png", "dark"],
+  ["Favicon 32 px", "favicon-32.png", "dark"],
+  ["Favicon 48 px", "favicon-48.png", "dark"],
+  ["Favicon 192 px", "favicon-192.png", "dark"],
+  ["Favicon 512 px", "favicon-512.png", "dark"],
+  ["Apple touch icon, 180 px", "apple-touch-icon-180.png", "dark"]
+];
+const base = document.body.dataset.base;
+const icoUrl = document.body.dataset.ico;
+function addFile(host, item) {
+  const [label, file, tone, isIco] = item;
+  const url = isIco ? icoUrl : base + file;
+  const card = document.createElement("div"); card.className = "file";
+  const th = document.createElement("div"); th.className = "thumb " + tone;
+  const img = document.createElement("img"); img.src = isIco ? base + "favicon-48.png" : url; img.alt = label; th.appendChild(img);
+  const nm = document.createElement("div"); nm.className = "name"; nm.textContent = label;
+  const fn = document.createElement("div"); fn.className = "use"; fn.textContent = file;
+  const a = document.createElement("a"); a.className = "btn"; a.href = url; a.setAttribute("download", file); a.textContent = "Download"; a.setAttribute("aria-label", "Download " + label);
+  card.append(th, nm, fn, a); host.appendChild(card);
+}
+LOGOS.forEach(it => addFile(document.getElementById("logos"), it));
+FAVS.forEach(it => addFile(document.getElementById("favs"), it));
+</script>
+{% endraw %}
+</body>
+</html>
