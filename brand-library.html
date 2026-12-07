@@ -33,9 +33,9 @@ permalink: /brand-library/
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 15px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
 .wrap { max-width: 880px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .mark { display: block; width: clamp(200px, 58vw, 300px); height: auto; margin: 0 auto 26px; }
-h1 { margin: 0 0 6px; font-size: clamp(2rem, 8vw, 3rem); line-height: 1.05; font-weight: 700; }
-.lede { margin: 0 0 20px; max-width: 52ch; color: var(--muted); }
-.top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 14px 0; margin-bottom: 8px; border-block: 1px solid var(--line); }
+h1 { text-align: center; margin: 0 0 6px; font-size: clamp(2rem, 8vw, 3rem); line-height: 1.05; font-weight: 700; }
+.lede { margin: 0 auto 20px; max-width: 52ch; text-align: center; color: var(--muted); }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; text-align: center; gap: 12px 20px; padding: 14px 0; margin-bottom: 8px; border-block: 1px solid var(--line); }
 .top p { margin: 0; font-size: 0.85rem; color: var(--muted); }
 h2 { margin: 40px 0 4px; font-size: 1.25rem; font-weight: 700; letter-spacing: 0.01em; }
 .note { margin: 0 0 14px; font-size: 0.85rem; color: var(--muted); }
@@ -51,7 +51,7 @@ h2 { margin: 40px 0 4px; font-size: 1.25rem; font-weight: 700; letter-spacing: 0
 .rm:hover { text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
 .rm:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 @media (hover: none) { .rm::after { opacity: 0.7; } }
-.restore { margin-left: auto; }
+.restore { margin-left: 0; }
 .files { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
 .file { display: grid; gap: 8px; padding: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; min-width: 0; }
 .thumb { display: grid; place-items: center; height: 110px; border-radius: 6px; border: 1px solid var(--line); overflow: hidden; }
@@ -102,7 +102,6 @@ h2 { margin: 40px 0 4px; font-size: 1.25rem; font-weight: 700; letter-spacing: 0
   <h1>Brand Library</h1>
   <p class="lede">The Ten Grand colours and gradients. Tap a code to copy it. The switch beside each code flips it between HEX and RGB.</p>
   <div class="top">
-    <button type="button" class="sw-toggle" id="all" role="switch" aria-checked="false" aria-label="Show every code as RGB"><span class="track"></span><span class="lab"><b>HEX</b> / <span>RGB</span>, all colours</span></button>
     <p>Click a colour's name to remove it from this page.</p>
     <button type="button" class="btn restore" id="restore" hidden>Restore removed (<span id="rcount">0</span>)</button>
   </div>
@@ -250,8 +249,6 @@ G.forEach(g => addGrad(g[0], g[1], g[2], g[3], null));
 addGrad("Number glow", "White, then cyan, then pink: the Oxanium readouts", "text-shadow: 0 0 4px rgba(255,255,255,.9), 0 0 14px rgba(63,214,255,.75), 0 0 30px rgba(251,47,123,.55);", null, "10%");
 
 saveRemoved();
-const all = document.getElementById("all");
-all.addEventListener("click", () => { const on = all.getAttribute("aria-checked") !== "true"; all.setAttribute("aria-checked", String(on)); rows.forEach(r => { r.state.rgb = on; r.paint(); }); });
 // ---- Logos and favicons: each file is a plain download link.
 const LOGOS = [
   ["Ten Grand Spaces, white", "logo-spaces-white.png", "dark"],
