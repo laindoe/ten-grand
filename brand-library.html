@@ -32,7 +32,7 @@ permalink: /brand-library/
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 15px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
 .wrap { max-width: 880px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.mark { --w: clamp(120px, 34vw, 170px); display: block; width: var(--w); height: auto; margin: 0 0 22px calc(var(--w) * -0.077); } /* the file has transparent padding on its left */
+.mark { display: block; width: clamp(200px, 58vw, 300px); height: auto; margin: 0 auto 26px; }
 h1 { margin: 0 0 6px; font-size: clamp(2rem, 8vw, 3rem); line-height: 1.05; font-weight: 700; }
 .lede { margin: 0 0 20px; max-width: 52ch; color: var(--muted); }
 .top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 14px 0; margin-bottom: 8px; border-block: 1px solid var(--line); }
@@ -98,7 +98,7 @@ h2 { margin: 40px 0 4px; font-size: 1.25rem; font-weight: 700; letter-spacing: 0
 </head>
 <body data-base="{{ '/assets/brand/' | relative_url }}" data-ico="{{ '/favicon.ico' | relative_url }}">
 <div class="wrap">
-  <img class="mark" src="{{ '/assets/brand/logo-company-white.png' | relative_url }}" alt="Ten Grand Company" width="170" height="94" />
+  <img class="mark" src="{{ '/assets/brand/logo-company-white.png' | relative_url }}" alt="Ten Grand Company" width="300" height="166" />
   <h1>Brand Library</h1>
   <p class="lede">The Ten Grand colours and gradients. Tap a code to copy it. The switch beside each code flips it between HEX and RGB.</p>
   <div class="top">
