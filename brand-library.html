@@ -77,9 +77,11 @@ h2 { margin: 40px 0 4px; font-size: 1.25rem; font-weight: 700; letter-spacing: 0
 .sw-toggle .lab b { color: var(--fg); font-weight: 600; }
 .sw-toggle[aria-checked="true"] .lab b { color: var(--muted); font-weight: 400; }
 .sw-toggle[aria-checked="true"] .lab span { color: var(--fg); font-weight: 600; }
-.grad { grid-template-columns: minmax(0, 1fr); }
+.row.grad { grid-template-columns: minmax(0, 1fr); gap: 10px; align-items: stretch; }
 .grad .bar { height: 56px; border-radius: 8px; border: 1px solid var(--line); }
-.grad .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px 14px; }
+.grad .head { min-width: 0; }
+.grad .btn { width: 100%; text-align: center; }
+.grad .css { min-width: 0; }
 .css { margin: 0; padding: 10px 12px; font-family: var(--mono); font-size: 0.78rem; line-height: 1.5; background: #101011; border: 1px solid var(--line); border-radius: 6px; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
 .glow { display: grid; place-items: center; height: 72px; border-radius: 8px; border: 1px solid var(--line); background: #0d0d0e; font-weight: 700; font-size: 1.8rem; letter-spacing: 0.08em; color: #fff; text-shadow: 0 0 4px rgba(255,255,255,.9), 0 0 14px rgba(63,214,255,.75), 0 0 30px rgba(251,47,123,.55); }
 .toast { position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom, 0px)); transform: translateX(-50%) translateY(20px); opacity: 0; pointer-events: none; padding: 10px 16px; border-radius: 99px; background: var(--fg); color: var(--bg); font-weight: 600; font-size: 0.85rem; transition: opacity 160ms ease, transform 160ms ease; max-width: calc(100% - 32px); }
@@ -233,12 +235,12 @@ function addGrad(name, use, value, base, sample) {
   const us = document.createElement("div"); us.className = "use"; us.textContent = use;
   who.append(nm, us);
   const btn = document.createElement("button"); btn.type = "button"; btn.className = "btn"; btn.textContent = "Copy CSS"; btn.setAttribute("aria-label", "Copy " + name + " CSS");
-  head.append(who, btn);
+  head.append(who);
   row.appendChild(head);
   let text;
   if (sample) { const g = document.createElement("div"); g.className = "glow"; g.textContent = sample; row.appendChild(g); text = value; }
   else { const bar = document.createElement("div"); bar.className = "bar"; bar.style.background = base ? value + ", " + base : value; row.appendChild(bar); text = "background: " + value + (base ? ", " + base : "") + ";"; }
-  const pre = document.createElement("pre"); pre.className = "css"; pre.textContent = text; row.appendChild(pre);
+  const pre = document.createElement("pre"); pre.className = "css"; pre.textContent = text; row.appendChild(pre); row.appendChild(btn);
   btn.addEventListener("click", () => copy(text, pre, btn, "Copy CSS"));
   gh.appendChild(row);
 }
